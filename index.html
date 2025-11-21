@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEIC Part 5 200本ノック</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TOEIC Part 5 200本ノック</h1>
+            
+            <div class="filter-container">
+                <label for="unit-select">学習カテゴリ：</label>
+                <select id="unit-select" onchange="filterCards()">
+                    <option value="all">すべて (200問)</option>
+                    <option value="pos">1. 品詞問題 (40問)</option>
+                    <option value="verb">2. 動詞・時制・態 (40問)</option>
+                    <option value="prep">3. 前置詞・接続詞 (40問)</option>
+                    <option value="pronoun">4. 代名詞・関係詞 (40問)</option>
+                    <option value="vocab">5. 語彙・熟語 (40問)</option>
+                </select>
+            </div>
+
+            <div class="timer-container">
+                <span class="timer-label">解答時間:</span>
+                <span id="timer">0.00</span>
+                <span class="timer-unit">秒</span>
+            </div>
+
+            <p id="progress">1 / 200</p>
+        </header>
+
+        <div class="card-container" onclick="flipCard(event)">
+            <div class="card" id="flashcard">
+                <div class="card-face card-front">
+                    <span class="category-tag" id="category">カテゴリ</span>
+                    
+                    <div class="question-area">
+                        <p id="question-text">Question sentence goes here.</p>
+                    </div>
+
+                    <div class="options-area">
+                        <div class="option">(A) <span id="opt-a">option A</span></div>
+                        <div class="option">(B) <span id="opt-b">option B</span></div>
+                        <div class="option">(C) <span id="opt-c">option C</span></div>
+                        <div class="option">(D) <span id="opt-d">option D</span></div>
+                    </div>
+
+                    <p class="instruction">タップして正解・解説を見る</p>
+                </div>
+
+                <div class="card-face card-back">
+                    <p class="answer-label">正解</p>
+                    <p id="answer">（A）Correct Answer</p>
+                    
+                    <div class="separator"></div>
+                    
+                    <p class="trans-label">日本語訳</p>
+                    <p id="translation" class="translation">日本語訳がここに入ります。</p>
+                    
+                    <p class="exp-label">解説</p>
+                    <p id="explanation" class="explanation">解説文がここに入ります。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="nav-btn" onclick="prevCard()">← 前へ</button>
+            <button class="nav-btn" onclick="shuffleCards()">シャッフル</button>
+            <button class="nav-btn" onclick="nextCard()">次へ →</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
